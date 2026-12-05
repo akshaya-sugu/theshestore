@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Admin | The She Store</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header class="admin-header">
+        <a class="brand" href="index.html" aria-label="The She Store home">
+            <img src="assets/the-she-store-logo.jpeg" alt="" class="brand-mark">
+            <span>The She Store</span>
+        </a>
+        <a class="store-link" href="index.html">View storefront &rarr;</a>
+    </header>
+
+    <main class="admin-main">
+        <section class="intro">
+            <p class="eyebrow">STORE MANAGEMENT</p>
+            <h1>Products, your way.</h1>
+            <p>Upload product photos, update prices, and keep your collection current.</p>
+        </section>
+
+        <p class="notice" id="adminStatus" role="status" hidden></p>
+
+        <section class="panel login-panel" id="loginPanel">
+            <h2>Admin sign in</h2>
+            <p>Sign in with the admin account created for your Supabase project.</p>
+            <form id="loginForm">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="username" required>
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required>
+                <button class="button button-primary" type="submit">Sign in</button>
+            </form>
+        </section>
+
+        <section class="dashboard" id="dashboard" hidden>
+            <div class="dashboard-heading">
+                <div>
+                    <p class="eyebrow">YOUR CATALOGUE</p>
+                    <h2>Manage products</h2>
+                </div>
+                <button class="button button-secondary" id="signOut" type="button">Sign out</button>
+            </div>
+
+            <section class="panel poster-panel">
+                <h3>Storefront images</h3>
+                <p class="panel-description">Change the hero banner and the images shown for Sarees, Kurtis, and New Arrivals.</p>
+                <div class="poster-grid">
+                    <article class="poster-editor" data-poster-category="Hero">
+                        <h4>Hero banner</h4>
+                        <img class="poster-preview" alt="Hero banner preview">
+                        <label for="posterHero">Choose a new image</label>
+                        <input id="posterHero" class="poster-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+                        <button class="button button-primary poster-save" type="button">Save image</button>
+                    </article>
+                    <article class="poster-editor" data-poster-category="Sarees">
+                        <h4>Sarees</h4>
+                        <img class="poster-preview" alt="Sarees poster preview">
+                        <label for="posterSarees">Choose a new image</label>
+                        <input id="posterSarees" class="poster-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+                        <button class="button button-primary poster-save" type="button">Save image</button>
+                    </article>
+                    <article class="poster-editor" data-poster-category="Kurtis">
+                        <h4>Kurtis</h4>
+                        <img class="poster-preview" alt="Kurtis poster preview">
+                        <label for="posterKurtis">Choose a new image</label>
+                        <input id="posterKurtis" class="poster-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+                        <button class="button button-primary poster-save" type="button">Save image</button>
+                    </article>
+                    <article class="poster-editor" data-poster-category="New Arrivals">
+                        <h4>New Arrivals</h4>
+                        <img class="poster-preview" alt="New Arrivals poster preview">
+                        <label for="posterNewArrivals">Choose a new image</label>
+                        <input id="posterNewArrivals" class="poster-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+                        <button class="button button-primary poster-save" type="button">Save image</button>
+                    </article>
+                </div>
+                <small class="help-text">Use JPG, PNG, WebP, or AVIF images up to 10 MB. Saving a new image publishes it to the storefront.</small>
+            </section>
+
+            <div class="dashboard-grid">
+                <section class="panel form-panel">
+                    <h3 id="formTitle">Add a product</h3>
+                    <form id="productForm">
+                        <label for="productName">Product name</label>
+                        <input id="productName" name="name" type="text" maxlength="120" required>
+
+                        <div class="form-row">
+                            <div>
+                                <label for="category">Category</label>
+                                <select id="category" name="category" required>
+                                    <option value="Sarees">Sarees</option>
+                                    <option value="Kurtis">Kurtis</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="price">Price (₹)</label>
+                                <input id="price" name="price" type="number" min="1" step="1" required>
+                            </div>
+                        </div>
+
+                        <label for="image">Product photos</label>
+                        <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple required>
+                        <small class="help-text" id="imageHelp">Choose 3 or 4 JPG, PNG, WebP, or AVIF photos. Maximum 10 MB each. On edit, leave empty to keep the current gallery.</small>
+
+                        <label class="checkbox-label" for="isNew">
+                            <input id="isNew" name="isNew" type="checkbox">
+                            Show in New Saree Launches
+                        </label>
+
+                        <div class="form-actions">
+                            <button class="button button-primary" id="saveProduct" type="submit">Add product</button>
+                            <button class="button button-secondary" id="cancelEdit" type="button" hidden>Cancel</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel catalogue-panel">
+                    <div class="catalogue-heading">
+                        <h3>Current products</h3>
+                        <button class="text-button" id="refreshProducts" type="button">Refresh</button>
+                    </div>
+                    <div class="product-list" id="productList"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <script src="supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
