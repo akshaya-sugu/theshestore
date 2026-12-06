@@ -590,12 +590,14 @@ async function loadStoreProducts() {
 
 async function loadStoreCategoryImages() {
     if (isDemoMode) {
+        document.body.classList.remove("category-images-pending");
         return;
     }
 
     const config = window.STORE_CONFIG;
     if (!config || !config.url || !config.anonKey ||
         config.url.includes("YOUR_") || config.anonKey.includes("YOUR_")) {
+        document.body.classList.remove("category-images-pending");
         return;
     }
 
@@ -631,6 +633,8 @@ async function loadStoreCategoryImages() {
         }
     } catch (error) {
         console.error(`Category poster images could not be loaded: ${error.message}`);
+    } finally {
+        document.body.classList.remove("category-images-pending");
     }
 }
 
