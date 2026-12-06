@@ -368,12 +368,12 @@ function renderCart() {
     const message = orderLines.length
         ? `Hi! I'd like to place this order:\n\n${orderLines.join("\n")}\n\nSubtotal: ₹${subtotal.toLocaleString("en-IN")}`
         : "Hi! I'd like to see the collection.";
-    cartWhatsapp.href = `https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(message)}`;
+    cartWhatsapp.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 function getProductOrderUrl(product) {
     const message = `Hi! I'm interested in ${product.name} (₹${product.price}). Please share more details.`;
-    return `https://web.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(message)}`;
+    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
 function renderProductDetailsGallery() {
@@ -746,7 +746,7 @@ document.querySelectorAll("#navbar a").forEach(link => {
 
 // Footer WhatsApp link
 document.getElementById("contactWhatsapp").href =
-    `https://web.whatsapp.com/send?phone=${whatsappNumber}`;
+    `https://wa.me/${whatsappNumber}`;
 
 // Initial product display
 document.getElementById("currentYear").textContent = new Date().getFullYear();
